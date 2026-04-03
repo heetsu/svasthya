@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 250 247 242;
+    --surface: 255 252 248;
+    --surface-variant: 244 237 229;
+    --surface-secondary: 238 231 223;
+
+    --foreground: 26 28 33;
+    --foreground-muted: 76 82 92;
+
+    --primary: 186 96 88;
+    --primary-foreground: 255 255 255;
+
+    --secondary: 48 116 120;
+    --secondary-foreground: 255 255 255;
+
+    --accent: 204 151 98;
+    --border: 36 33 28 / 0.12;
+
+    --chart-color: 186 96 88;
+
+    --cursor-ring: rgba(26, 28, 33, 0.22);
+    --cursor-fill: rgba(186, 96, 88, 0.06);
+    --cursor-dot: rgb(186, 96, 88);
+    --cursor-glow: rgba(186, 96, 88, 0.2);
+  }
+
+  .dark {
+    --background: 12 15 19;
+    --surface: 20 25 31;
+    --surface-variant: 28 34 41;
+    --surface-secondary: 36 42 50;
+
+    --foreground: 244 239 233;
+    --foreground-muted: 175 179 185;
+
+    --primary: 233 145 128;
+    --primary-foreground: 24 18 17;
+
+    --secondary: 118 201 197;
+    --secondary-foreground: 17 27 28;
+
+    --accent: 239 190 105;
+    --border: 255 255 255 / 0.1;
+
+    --chart-color: 233 145 128;
+
+    --cursor-ring: rgba(244, 239, 233, 0.28);
+    --cursor-fill: rgba(233, 145, 128, 0.08);
+    --cursor-dot: rgb(233, 145, 128);
+    --cursor-glow: rgba(233, 145, 128, 0.28);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/20;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    cursor: none;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    background-image:
+      radial-gradient(circle at top, rgba(var(--primary), 0.08), transparent 28%),
+      radial-gradient(circle at 85% 15%, rgba(var(--secondary), 0.08), transparent 22%),
+      linear-gradient(180deg, rgba(var(--surface), 0.85), rgba(var(--background), 1));
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.035em;
+  }
+
+  button,
+  a,
+  input,
+  textarea {
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease,
+      box-shadow 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .custom-cursor {
+    @apply fixed top-0 left-0 w-10 h-10 rounded-full pointer-events-none z-[9999] border-[1.2px];
+    border-color: var(--cursor-ring);
+    background-color: var(--cursor-fill);
+    box-shadow: 0 0 0 1px rgba(var(--background), 0.08), 0 10px 30px -18px var(--cursor-glow);
+    backdrop-filter: blur(10px);
+    transition: transform 0.25s ease-out, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .custom-cursor-dot {
+    @apply fixed top-0 left-0 w-1.5 h-1.5 rounded-full pointer-events-none z-[10000];
+    background-color: var(--cursor-dot);
+    box-shadow: 0 0 16px var(--cursor-glow);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply backdrop-blur-3xl border border-border transition-all duration-500 shadow-sm;
+    background-color: rgba(var(--surface), 0.78);
+    box-shadow:
+      0 18px 40px -24px rgba(15, 23, 42, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .dark .glass-panel {
+    background-color: rgba(var(--surface), 0.58);
+  }
+
+  .glass-card {
+    @apply glass-panel rounded-[2rem] p-8;
+    box-shadow:
+      0 24px 60px -28px rgba(15, 23, 42, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .dark .glass-card {
+    box-shadow:
+      0 28px 60px -24px rgba(0, 0, 0, 0.48),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .btn-action {
+    @apply flex items-center gap-3 px-5 py-3 rounded-2xl font-bold text-[10px] uppercase tracking-[0.22em] transition-all duration-500 active:scale-95 border border-border overflow-hidden relative;
+    background-color: rgba(var(--foreground), 0.035);
+  }
+  
+  .btn-action:hover {
+    background-color: rgba(var(--foreground), 0.07);
+    @apply border-primary/40 shadow-lg;
+  }
+
+  .bg-mesh {
+    @apply fixed inset-0 -z-10 transition-colors duration-1000;
+    background:
+      radial-gradient(circle at 10% 10%, rgba(var(--primary), 0.1) 0%, transparent 24%),
+      radial-gradient(circle at 90% 0%, rgba(var(--secondary), 0.08) 0%, transparent 18%),
+      radial-gradient(circle at 50% 100%, rgba(var(--accent), 0.06) 0%, transparent 24%),
+      linear-gradient(180deg, rgba(var(--surface), 0.45) 0%, rgba(var(--background), 1) 100%);
+  }
+}
+
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-primary/20 rounded-full hover:bg-primary/40 transition-colors;
+  }
+}
